@@ -18,3 +18,18 @@ int main() {
     char student_name[100];
 
     printf("Program started...\n");
+    // Читання вхідних даних
+    input_file = fopen("input_data.txt", "r");
+    if (input_file == NULL) {
+        printf("Error: Cannot open input file input_data.txt!\n");
+        printf("Please check if file exists in the same directory.\n");
+        return 1;
+    }
+
+    printf("File opened successfully. Reading data...\n");
+
+    fscanf(input_file, "%lf", &start_x);
+    fscanf(input_file, "%lf", &end_x);
+    fscanf(input_file, "%d", &points_count);
+    fscanf(input_file, "%lf", &step);
+    fscanf(input_file, "%s", group_code);
