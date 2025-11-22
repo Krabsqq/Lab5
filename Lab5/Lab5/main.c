@@ -33,3 +33,19 @@ int main() {
     fscanf(input_file, "%d", &points_count);
     fscanf(input_file, "%lf", &step);
     fscanf(input_file, "%s", group_code);
+    int c;
+    do {
+        c = fgetc(input_file);
+    } while (c == ' ' || c == '\n' || c == '\r');
+
+    ungetc(c, input_file);
+
+    int i = 0;
+    while ((c = fgetc(input_file)) != EOF && c != '\n' && c != '\r' && i < sizeof(student_name) - 1) {
+        student_name[i++] = c;
+    }
+    student_name[i] = '\0';
+
+    fclose(input_file);
+
+    printf("Data read successfully from input file.\n");
