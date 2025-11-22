@@ -119,3 +119,40 @@ int main() {
         fclose(output_binary);
         printf("Binary file size: %ld bytes\n", file_size);
     }
+    // Читання з бінарного файлу
+    printf("\n=== READING FROM BINARY FILE ===\n");
+    printf("Point No. |     x     |   f(x)   \n");
+    printf("----------|-----------|----------\n");
+
+    output_binary = fopen("binary_data.bin", "rb");
+    if (output_binary == NULL) {
+        printf("Error: Cannot open binary file for reading!\n");
+        return 1;
+    }
+
+    int read_points_count;
+    fread(&read_points_count, sizeof(int), 1, output_binary);
+    printf("Points count in binary file: %d\n", read_points_count);
+
+    double* data_array = (double*)malloc(2 * read_points_count * sizeof(double));
+    if (data_array == NULL) {
+        printf("Error: Memory allocation failed!\n");
+        fclose(output_binary);
+        return 1;
+    }
+
+    for (int i = 0; i < read_points_count; i++) {
+        fread(&data_array[2 * i], sizeof(double), 1, output_binary);
+        fread(&data_array[2 * i + 1], sizeof(double), 1, output_binary);
+        printf("%9d | %9.2lf | %9.2lf\n", i + 1, data_array[2 * i], data_array[2 * i + 1]);
+    }
+
+    fclose(output_binary);
+    free(data_array);
+
+    printf("\nProgram completed successfully!\n");
+    printf("Press Enter to exit...");
+    getchar();
+
+    return 0;
+}
