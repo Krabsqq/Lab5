@@ -49,3 +49,26 @@ int main() {
     fclose(input_file);
 
     printf("Data read successfully from input file.\n");
+    // Вивід даних та створення текстових файлів
+    printf("\n=== INPUT DATA ===\n");
+    printf("Start x: %.2lf\n", start_x);
+    printf("End x: %.2lf\n", end_x);
+    printf("Points count: %d\n", points_count);
+    printf("Step: %.2lf\n", step);
+    printf("Group: %s\n", group_code);
+    printf("Student: %s\n", student_name);
+
+    output_text = fopen("output_table.txt", "w");
+    if (output_text == NULL) {
+        printf("Error: Cannot create output text file!\n");
+        return 1;
+    }
+
+    fprintf(output_text, "MATHEMATICAL FUNCTION RESULTS\n");
+    fprintf(output_text, "Function: f(x) = 0.4*(x-100)^3 + 0.3*x^2 - 0.2*x + 200\n");
+    fprintf(output_text, "Start: %.2lf, End: %.2lf, Points: %d, Step: %.2lf\n",
+        start_x, end_x, points_count, step);
+    fprintf(output_text, "Group: %s, Student: %s\n", group_code, student_name);
+    fprintf(output_text, "\nTable of values:\n");
+    fprintf(output_text, "Point No. |     x     |   f(x)   \n");
+    fprintf(output_text, "----------|-----------|----------\n");
