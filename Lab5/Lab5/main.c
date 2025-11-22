@@ -108,3 +108,14 @@ int main() {
     fprintf(output_text, "\nTotal points calculated: %d\n", actual_points);
     fclose(output_text);
     fclose(output_binary);
+    // Перевірка бінарного файлу
+    printf("\nText file 'output_table.txt' created successfully!\n");
+    printf("Binary file 'binary_data.bin' created successfully!\n");
+
+    output_binary = fopen("binary_data.bin", "rb");
+    if (output_binary != NULL) {
+        fseek(output_binary, 0, SEEK_END);
+        long file_size = ftell(output_binary);
+        fclose(output_binary);
+        printf("Binary file size: %ld bytes\n", file_size);
+    }
