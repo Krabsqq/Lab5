@@ -72,3 +72,39 @@ int main() {
     fprintf(output_text, "\nTable of values:\n");
     fprintf(output_text, "Point No. |     x     |   f(x)   \n");
     fprintf(output_text, "----------|-----------|----------\n");
+    // Обчислення та запис результатів
+    output_binary = fopen("binary_data.bin", "wb");
+    if (output_binary == NULL) {
+        printf("Error: Cannot create binary file!\n");
+        fclose(output_text);
+        return 1;
+    }
+
+    int actual_points = 0;
+    double x = start_x;
+    while (x <= end_x && actual_points < points_count) {
+        actual_points++;
+        x += step;
+    }
+
+    fwrite(&actual_points, sizeof(int), 1, output_binary);
+
+    printf("\n=== CALCULATION RESULTS ===\n");
+    printf("Point No. |     x     |   f(x)   \n");
+    printf("----------|-----------|----------\n");
+
+    x = start_x;
+    for (int i = 0; i < actual_points; i++) {
+        double fx = calculate_function(x);
+
+        printf("%9d | %9.2lf | %9.2lf\n", i + 1, x, fx);
+        fprintf(output_text, "%9d | %9.2lf | %9.2lf\n", i + 1, x, fx);
+        fwrite(&x, sizeof(double), 1, output_binary);
+        fwrite(&fx, sizeof(double), 1, output_binary);
+
+        x += step;
+    }
+
+    fprintf(output_text, "\nTotal points calculated: %d\n", actual_points);
+    fclose(output_text);
+    fclose(output_binary);
